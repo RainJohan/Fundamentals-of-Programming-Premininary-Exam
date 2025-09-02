@@ -1,1 +1,1 @@
-"# Fundamentals-of-Programming-Premininary-Exam" 
+"# Fundamentals-of-Programming-Preliminary-Exam" 
