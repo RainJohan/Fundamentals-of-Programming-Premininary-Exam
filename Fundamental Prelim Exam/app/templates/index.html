@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* Basic page styling */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #e0f7fa; 
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Title */
+        h2 {
+            margin: 20px 0;
+            color: #006064; 
+        }
+
+        /* Container for all cards */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px auto;
+            flex-wrap: wrap;
+        }
+
+        /* Card styling */
+        .card {
+            background: #ffffff; 
+            border-radius: 12px;
+            padding: 20px;
+            width: 260px;
+            border: 2px solid #00838f; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Headings inside cards */
+        h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+
+        /* Input fields */
+        input {
+            width: 90%;
+            margin: 6px 0;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Button section */
+        .buttons {
+            margin-top: 20px;
+        }
+
+        /* General button style */
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        /* Submit button */
+        button[type="submit"] {
+            background: #00796b;
+            color: white;
+        }
+        button[type="submit"]:hover {
+            background: #004d40;
+        }
+
+        /* Clear button */
+        .clear-btn {
+            background: #d32f2f;
+            color: white;
+        }
+        .clear-btn:hover {
+            background: #9a0007;
+        }
+
+        /* Results section */
+        .results {
+            margin-top: 30px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #00838f;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            text-align: left;
+        }
+        .results h3, .results h2, .results p {
+            margin: 8px 0;
+        }
+
+        /* Error text */
+        .error {
+            color: red;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* Student Info Section */
+        .info-section {
+            margin: 30px auto;
+            padding: 20px;
+            max-width: 800px;
+            background: #ffffff;
+            border: 2px solid #00838f;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: left;
+            position: relative;
+        }
+        .info-section h3 {
+            color: #006064;
+        }
+
+        /* GitHub link styling */
+        .github-link {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+        .github-link a {
+            text-decoration: none;
+            font-weight: bold;
+            color: teal;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px; 
+        }
+        .github-link a:hover {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h2>📘 Student Grade Calculator</h2>
+
+    <!-- Grade Input Form -->
+    <form method="post">
+        <div class="container">
+            <!-- Prelim Card -->
+            <div class="card" style="border-top: 4px solid #3498db;">
+                <h3>Prelim 📘</h3>
+                <!-- Prelim inputs -->
+                <input type="number" name="prelim_absences" placeholder="Absences" min="0" required value="{{ request.form.get('prelim_absences','') }}"><br>
+                <input type="number" name="prelim_exam" placeholder="Exam" min="0" max="100" required value="{{ request.form.get('prelim_exam','') }}"><br>
+                <input type="number" name="prelim_quizzes" placeholder="Quizzes" min="0" max="100" required value="{{ request.form.get('prelim_quizzes','') }}"><br>
+                <input type="number" name="prelim_requirements" placeholder="Requirements" min="0" max="100" required value="{{ request.form.get('prelim_requirements','') }}"><br>
+                <input type="number" name="prelim_recitation" placeholder="Recitation" min="0" max="100" required value="{{ request.form.get('prelim_recitation','') }}"><br>
+            </div>
+
+            <!-- Midterm Card -->
+            <div class="card" style="border-top: 4px solid #2ecc71;">
+                <h3>Midterm 📗</h3>
+                <!-- Midterm inputs -->
+                <input type="number" name="midterm_absences" placeholder="Absences" min="0" value="{{ request.form.get('midterm_absences','') }}"><br>
+                <input type="number" name="midterm_exam" placeholder="Exam" min="0" max="100" value="{{ request.form.get('midterm_exam','') }}"><br>
+                <input type="number" name="midterm_quizzes" placeholder="Quizzes" min="0" max="100" value="{{ request.form.get('midterm_quizzes','') }}"><br>
+                <input type="number" name="midterm_requirements" placeholder="Requirements" min="0" max="100" value="{{ request.form.get('midterm_requirements','') }}"><br>
+                <input type="number" name="midterm_recitation" placeholder="Recitation" min="0" max="100" value="{{ request.form.get('midterm_recitation','') }}"><br>
+            </div>
+
+            <!-- Finals Card -->
+            <div class="card" style="border-top: 4px solid #e62222;">
+                <h3>Finals 📕</h3>
+                <!-- Finals inputs -->
+                <input type="number" name="final_absences" placeholder="Absences" min="0" value="{{ request.form.get('final_absences','') }}"><br>
+                <input type="number" name="final_exam" placeholder="Exam" min="0" max="100" value="{{ request.form.get('final_exam','') }}"><br>
+                <input type="number" name="final_quizzes" placeholder="Quizzes" min="0" max="100" value="{{ request.form.get('final_quizzes','') }}"><br>
+                <input type="number" name="final_requirements" placeholder="Requirements" min="0" max="100" value="{{ request.form.get('final_requirements','') }}"><br>
+                <input type="number" name="final_recitation" placeholder="Recitation" min="0" max="100" value="{{ request.form.get('final_recitation','') }}"><br>
+            </div>
+        </div>
+
+        <!-- Error message if invalid -->
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button type="submit">Calculate</button>
+            <button type="button" class="clear-btn" onclick="window.location.href='/'">Clear All</button>
+        </div>
+    </form>
+
+    <!-- Show results only if available -->
+    {% if prelim or midterm or finals or overall %}
+        <div class="results">
+            <h3>Results:</h3>
+            {% if prelim is not none %}<h3>Prelim Grade: {{ prelim }}</h3>{% endif %}
+            {% if midterm is not none %}<h3>Midterm Grade: {{ midterm }}</h3>{% endif %}
+            {% if finals is not none %}<h3>Final Grade: {{ finals }}</h3>{% endif %}
+            {% if overall is not none %}<h2>Overall Grade (Average): {{ overall }}</h2>{% endif %}
+
+            <!-- Conditions for pass/fail -->
+            {% if failed %}<p style="color:red;"><b>FAILED</b> (Absences ≥ 4)</p>
+            {% elif overall is not none %}
+                {% if overall >= 90 %}<p style="color:green;"><b>🎉 Dean's Lister</b></p>
+                {% elif overall >= 75 %}<p style="color:blue;"><b>✅ Passed</b></p>
+                {% else %}<p style="color:red;">❌ Failed</p>{% endif %}
+            {% endif %}
+
+            <!-- What grade is needed to pass -->
+            {% if need_75 is not none %}<p>To pass with 75%, you need <b>{{ need_75 }}</b> in {{ target_period }}.</p>{% endif %}
+            {% if need_90 is not none %}<p>To achieve 90%, you need <b>{{ need_90 }}</b> in {{ target_period }}.</p>{% endif %}
+        </div>
+    {% endif %}
+
+    <!-- Student Info Section -->
+    <div class="info-section">
+        <!-- GitHub link -->
+        <div class="github-link">
+            <a href="https://github.com/RainJohan" target="_blank">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+
+        <!-- Student Information -->
+        <h3>👤 Student Information</h3>
+        <p><b>Name:</b> {{ student_name or "Rain Johan B. Ayeras" }}</p>
+        <p><b>Course:</b> {{ student_course or "BSIT-GD 1ST YR." }}</p>
+        <p><b>Student ID:</b> {{ student_id or "23-0819-409" }}</p>
+        
+        <!-- About Section -->
+        <h3>ℹ️ About</h3>
+        <p>Prelim Exam of <b>Fundamentals of Programming.</b></p>
+    </div>
+</body>
+</html>
